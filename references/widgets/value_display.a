@@ -1,0 +1,18 @@
+# Reusable widget: value_display.a
+# Displays a labelled signal value with its engineering unit.
+#
+# Parameters:
+#   IN_PARAM_01  - signal name (e.g. Q96FG)
+#   IN_PARAM_02  - label text  (e.g. §Exhaust Temp)
+#
+# Usage in a parent page:
+#   setxy 200 150
+#   incl value_display.a ( Q96FG "§Exhaust Temp" )
+#
+# Layout (relative to setxy anchor):
+#   [Label text ]
+#   [  Value   ] [Unit]
+
+txn  +0  -14  DG  IN_PARAM_02  "Arial"  8  N
+vn   +0  +0   WH  IN_PARAM_01  "Arial"  12  B  I
+e1   +65 +4   DG  IN_PARAM_01

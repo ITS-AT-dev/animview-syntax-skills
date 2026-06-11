@@ -1,0 +1,48 @@
+;last update 23.06.2016
+;modified by Seng Tak (ITS)
+
+; used parameters
+; IN_PARAM_01 = Signalname
+; IN_PARAM_02 = signaltype
+; IN_PARAM_03 = TRUE if Forceable logics
+
+incl w_value_color ( IN_PARAM_01 IN_PARAM_02 )
+
+box         +0      +7    WR   +39   -15
+sbox        +1      -1    WZ   +37   -13
+
+
+if "IN_PARAM_03" then
+begin
+setsyn TMP_VAL    "( IN_PARAM_01 AND 1 )"  1 0 "LOGIC" 0 1 0 "LOGIC" 0    ;get status (bit0)
+setsyn TMP_FORCED "( IN_PARAM_01 AND 2 )"     ;get forced status (bit1)
+end
+else
+begin
+setsyn TMP_VAL     IN_PARAM_01      ;get status (bit0)
+setsyn TMP_FORCED  "( 0 )" 
+end
+
+IF "W_SHOW=0" THEN
+   BEGIN
+   setxy    +1      -0
+   vn       +0      -0   WT.Wz    TMP_VAL   "arial"   8   N   I[1]
+   setxy    -1      -0
+   END
+   ELSE
+   BEGIN
+   setxy    -20      -1
+   nn       +0      -0    WT.wz   IN_PARAM_01   "arial"   7   N   I[1]
+   setxy    +20      +1
+   END 
+ 
+if "TMP_FORCED" then
+    begin  
+    IF "W_SHOW=0" THEN
+      BEGIN
+        TEXTBOX   +5    -2    +10   -10   C   5   "F"  BK  YL  BK "Arial" 7 B
+        SETXY     -5    +2
+      end  
+    end    
+   
+setxy      +39      -6

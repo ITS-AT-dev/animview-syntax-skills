@@ -1,0 +1,109 @@
+;last update 06.08.2014
+;modified by Kevin Goh (ITS)
+;avr_pi_qref
+
+xyres 550 300 {FFFFFF}
+animcaption "REG1 PI"
+usepixelres
+;showmousepos
+setupdaterate 100
+
+incl w_definitions
+
+SETSYN W_SHOW_GRID "(0)"
+
+setxy      10   290
+;   lpic  -10    +10  879 600 0 cspic = 0 setpt.bmp                 0   1 1 0 1
+;   setcsyn WW MG
+;   setxy +10    -10
+incl w_grid
+;incl w_visu
+
+
+;Path 1-A1
+;-----------------------------------------------------
+setxy     40   230
+incl w_value ( REG1_SP_VAL (1) (0) )
+line      +0    +0   WW   +30    +0
+setxy +30 +0
+incl w_math_c2i ( "§+" "§-" )
+incl w_wire_d 
+line      +0    +0   WW   +60    +0
+setxy    +60    +0
+incl w_gain ( REG1_PI_KP (0) )
+line      +0    +0   WW   +10    +0
+setxy +10 +0
+incl w_math_c2i ( "§+" "§+" )
+line      +0    +0   WW   +20    +0
+setxy +20 +0
+incl w_clmp ( REG1_PI_HLM REG1_PI_LLM (0) (0) )
+line      +0    +0   WW   +30    +0
+setxy +30 +0
+incl w_arrow_r
+incl w_value ( REG1_PI_VAL (1) (0) )
+
+setxy     40   200
+incl w_value ( REG1_SP_REF (1) (0) )
+incl w_math_r1i ( "§-->PU" )
+line      +0    +0   WW   +0    +10
+
+setxy     40   160
+incl w_value ( EXLON (1) (1) )
+line      +0    +0   WW   +80    +0
+setxy +80 +20 
+incl w_switch ( "§>0" EXLON )
+setxy -60 +20
+line      +0    +0   WW   +0    +40
+
+setxy +50 -20
+incl w_wire_b
+
+incl w_integrator_reset ( REG1_PI_TP1 REG1_PI_KI REG1_PI_HLM REG1_PI_LLM (0) (0) (0) )
+line      +0    +0   WW   +10    +0
+setxy    +10     +0
+incl w_wire_u
+line      +0    +0   WW   +0    +40
+line     +10   -10   WW   +30   +0
+setxy +30 +0 
+incl w_z-1
+line     +0   -0   WW   +20   +0
+line     +20  -0   WW   +0   -50
+setxy -10 -60
+incl w_wire_r
+line     -10  -10   WW   -150   -0
+line     +10  -10   WW   +0   -10
+line     +0  -10   WW  -10   -0
+setxy   -10 +0
+incl w_math_r1i_r ( "§+/-?" )
+incl w_math_r2i_r ( "§" "§    X" "§" )
+line     -0  -0   WW  -50   -0
+line     -50  -0   WW  +0   +10
+setxy -0 +30 
+incl w_math_r2i_r ( "§  +" "§" "§  -" )
+line     -0  -0   WW  -0   +50
+
+
+setxy     480   60
+incl w_value ( REG1_PI_RSL (0) (0) )
+line     -40    +0   WW   -100    +0
+
+setxy     40   90
+incl w_value ( REG1_SP_ACT (1) (0) )
+line      +0    +0   WW   +10    +0
+setxy     +10   +0
+;incl w_math_r1i ( "§NOT" )
+line      +00    +0   WW   +130    +0
+line      +130  +0   WW   +0    +60
+line      +0    +80  WW   +0   +10
+line      +0    +10  WW   +10   +0
+
+
+setxy     100   140
+incl w_value ( "§ 0" (2) (0) )
+line      -0    +0   WW   +30    +0
+
+addpanelbutton 40 HELP "Function Documentation" RD.{CCCCCC} "" FALSE 100 "notepad.exe" "G:\TMOS\site\avr\notes\setpoint_regulator"
+
+
+
+

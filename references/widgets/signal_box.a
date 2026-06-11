@@ -1,0 +1,26 @@
+# Reusable widget: signal_box.a
+# A framed display box showing a label, live value and engineering unit.
+# Use this as a standard "instrument tile" across multiple pages.
+#
+# Parameters:
+#   IN_PARAM_01  - signal name            (e.g. DWATT)
+#   IN_PARAM_02  - label text             (e.g. §Power Output)
+#   IN_PARAM_03  - value display color    (e.g. YL)
+#   IN_PARAM_04  - box width  (pixels)    (e.g. 120)
+#   IN_PARAM_05  - box height (pixels)    (e.g. 40)
+#
+# Usage:
+#   setxy 100 200
+#   incl signal_box.a ( DWATT "§Power Output" YL 120 40 )
+
+# Outer frame
+box  +0   +0  DG  +IN_PARAM_04  +IN_PARAM_05
+
+# Label at top-left inside frame
+txn  +4   +4  LG  IN_PARAM_02  "Arial"  7  N
+
+# Live value — centred in the box
+vn   +8   +16  IN_PARAM_03  IN_PARAM_01  "Arial"  12  B  I
+
+# Engineering unit to the right of the value
+e1   +80  +20  DG  IN_PARAM_01

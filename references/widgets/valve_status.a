@@ -1,0 +1,26 @@
+# Reusable widget: valve_status.a
+# Shows valve open/close state as coloured indicator buttons + label.
+# Buttons are only visible when the matching signal state is active.
+#
+# Parameters:
+#   IN_PARAM_01  - fully-open signal   (e.g. L20FS1O)
+#   IN_PARAM_02  - fully-closed signal (e.g. L20FS1C)
+#   IN_PARAM_03  - valve label text    (e.g. §FV-101)
+#
+# Usage:
+#   setxy 300 400
+#   incl valve_status.a ( L20FS1O L20FS1C "§FV-101" )
+#
+# Layout:
+#   [ OPEN  ] ← green, visible when IN_PARAM_01 = 1
+#   [ CLOSE ] ← red,   visible when IN_PARAM_02 = 1
+#   [label  ]
+
+# OPEN indicator — visible when fully-open signal is 1
+bitbtn  +0   +0   WH  60  20  "OPEN"   IN_PARAM_01  =  1  ""  !  "Arial"  8  B  L  B  T
+
+# CLOSE indicator — visible when fully-closed signal is 1
+bitbtn  +0   +22  WH  60  20  "CLOSE"  IN_PARAM_02  =  1  ""  !  "Arial"  8  B  L  B  T
+
+# Valve label
+txn     +0   +46  LG  IN_PARAM_03  "Arial"  8  N

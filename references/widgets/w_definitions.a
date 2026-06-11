@@ -1,0 +1,57 @@
+;last update 07.08.2014
+;modified by J. Burgstaller (ITS)
+
+
+;color definitions used in wire-diagrams
+;-----------------------------------------------------
+  
+SETCSYN   W0   {AAFFFF}   {AAFFFF}   ;color value=0  
+SETCSYN   W1   {AAFFAA}   {AAFFAA}   ;color value=1
+SETCSYN   W2   {CCCCCC}   {CCCCCC}   ;color value=2
+SETCSYN   W3   {FFFFAA}   {FFFFAA}   ;color value=3
+SETCSYN   W4   {FFAAFF}   {FFAAFF}   ;color value=4
+SETCSYN   W5   {66AAFF}   {66AAFF}   ;color value=5
+SETCSYN   W6   {FFE5FF}   {FFE5FF}   ;color value=6
+
+SETCSYN   WT   {000000}   {000000}   ;text
+SETCSYN   WB   {EEEEEE}   {EEEEEE}   ;background function object
+SETCSYN   WC   {AAFFFF}   {AAFFFF}   ;background const
+SETCSYN   WV   {AAFFAA}   {AAFFAA}   ;background value
+SETCSYN   WF   {CCCCCC}   {CCCCCC}   ;background fixed value
+SETCSYN   WM   {FFFFAA}   {FFFFAA}   ;background min/max
+SETCSYN   WR   {666666}   {666666}   ;rectangel around value
+
+SETCSYN   WW   {333333}   {333333}   ;wire
+SETCSYN   WA   {333333}   {333333}   ;arrow
+SETCSYN   WD   {333333}   {333333}   ;dot
+SETCSYN   WS   {AA9966}   {AA9966}   ;shadow
+ 
+SETCSYN   WO   {FFBB88}   {FFBB88}   ;outer grid
+SETCSYN   WG   {FFDDCC}   {FFDDCC}   ;main grid
+SETCSYN   WH   {FFEEDD}   {FFEEDD}   ;help grid
+
+SETCSYN   WZ   {000000}   {000000}   ;temporary used color synonym
+
+SETCSYN   BD   {999999}   {999999}   ;Block Disabled
+
+SETCSYN   BO   {00FFDA}   {00FFDA}   ; Button, feedback on
+SETCSYN   BF   {000000}   {000000}   ; Button, feedback on
+
+;Global Synonym definitions
+;-----------------------------------------------------
+
+SETSYN   INIT_HLP @INIT
+;IF "(INIT_HLP)" THEN
+;BEGIN
+   SETSYN   W_VAL0  "(0)"  1.0 0.0 "CNT" 0 1.0 0.0 "CNT" 0 "wire diagram help signal always 0" "SIGN16"
+   SETSYN   W_VAL1  "(1)"  1.0 0.0 "CNT" 0 1.0 0.0 "CNT" 0 "wire diagram help signal always 1" "SIGN16"
+
+   SETSYN   W_SHOW  "(0)"  1.0 0.0 "LOGIC" 0 1.0 0.0 "LOGIC" 0 "Shown Information Selector" "LOGIC"
+   SETSYN   W_CONS  "(1)"  1.0 0.0 "CNT" 0 1.0 0.0 "CNT" 0 "Shown Conector Information" "SIGN16"
+
+   SETSYN   W_TEST  "(123.45)"  1.0 0.0 "CNT" 2 1.0 0.0 "CNT" 2 "Test value" "SINGLE"
+   SETSYN   W_ABCDEFGHIJ  "(0.9999)"  1.0 0.0 "CNT" 4 1.0 0.0 "CNT" 4 "Test value 2" "SINGLE"
+   SETSYN   MAXIE2  "(0.9999)"  1.0 0.0 "CNT" 4 1.0 0.0 "CNT" 4 "Test value 2" "SINGLE"
+   SETSYN   ENABLE  "(0.9999)"  1.0 0.0 "CNT" 4 1.0 0.0 "CNT" 4 "Test value 2" "SINGLE"
+
+;END

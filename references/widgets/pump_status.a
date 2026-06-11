@@ -1,0 +1,34 @@
+# Reusable widget: pump_status.a
+# Shows pump running/stopped/fault state and a trip-reset button.
+#
+# Parameters:
+#   IN_PARAM_01  - running signal   (e.g. L4T)       — 1 = running
+#   IN_PARAM_02  - fault signal     (e.g. L30FLT)    — 1 = fault
+#   IN_PARAM_03  - reset command    (e.g. L3RESET)   — written to 1 on reset click
+#   IN_PARAM_04  - equipment label  (e.g. §PUMP P-01)
+#
+# Usage:
+#   setxy 500 300
+#   incl pump_status.a ( L4T L30FLT L3RESET "§PUMP P-01" )
+#
+# Layout:
+#   [ RUNNING ] ← green, visible when running = 1
+#   [ STOPPED ] ← grey,  visible when running = 0
+#   [ FAULT   ] ← red,   visible when fault   = 1
+#   [ RESET   ] ← button, sends 1 to reset signal
+#   [  label  ]
+
+# RUNNING state
+bitbtn  +0   +0   WH  70  20  "RUNNING"  IN_PARAM_01  =  1  ""  !  "Arial"  8  B  L  B  T
+
+# STOPPED state (running = 0)
+bitbtn  +0   +0   WH  70  20  "STOPPED"  IN_PARAM_01  =  0  ""  !  "Arial"  8  N  L  B  T
+
+# FAULT indicator
+bitbtn  +0   +24  WH  70  20  "FAULT"    IN_PARAM_02  =  1  ""  !  "Arial"  8  B  L  B  T
+
+# RESET command button — sends value 1 to reset signal on click
+cmd1  +0  +48  6  1  ?  IN_PARAM_03  =  1  IN_PARAM_02  1  "RESET"  " "
+
+# Equipment label
+txn   +0  +72  LG  IN_PARAM_04  "Arial"  8  N
