@@ -1,0 +1,605 @@
+xyres 1220 820 {FFFFFF}
+usepixelres
+
+incl w_definitions
+SETSYN W_SHOW_GRID "(1)"
+SETSYN W_SHOW_BMP  "(0)"
+showmousepos
+
+;Background grid
+;-----------------------------------------------------
+setxy      10    810
+IF "(W_SHOW_BMP)" THEN
+   BEGIN
+   lpic   +0    +0  1179 800 0 cspic = 0 oel.bmp                 0   1 1 0 1
+   setcsyn WW MG
+   END
+
+IF "(W_SHOW_GRID)" THEN
+   BEGIN
+   scir    +0   +0   MG   +2
+   incl w_grid20
+   scir    +0   +0   CY   +2
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+
+   setxy   -1200   -200
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+
+   setxy   -1200   -200
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+
+   setxy   -1200   -200
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+   incl w_grid20
+
+   setxy   -1200   +600
+
+   text      +40    +10    0    WO     "1"   "arial"   10   N
+   text     +100     +0    0    WO     "2"   "arial"   10   N
+   text     +100     +0    0    WO     "3"   "arial"   10   N
+   text     +100     +0    0    WO     "4"   "arial"   10   N
+   text     +100     +0    0    WO     "5"   "arial"   10   N
+   text     +100     +0    0    WO     "6"   "arial"   10   N
+   text     +100     +0    0    WO     "7"   "arial"   10   N
+   text     +100     +0    0    WO     "8"   "arial"   10   N
+   text     +100     +0    0    WO     "9"   "arial"   10   N
+   text     +100     +0    0    WO     "10"   "arial"   10   N
+   text     +100     +0    0    WO     "11"   "arial"   10   N
+   text     +100     +0    0    WO     "12"   "arial"   10   N
+   setxy   -1140    -10  
+
+   text       -8    -40    0    WO     "A"   "arial"   10   N
+   text       +0   -100    0    WO     "B"   "arial"   10   N
+   text       +0   -100    0    WO     "C"   "arial"   10   N
+   text       +0   -100    0    WO     "D"   "arial"   10   N
+   text       +0   -100    0    WO     "E"   "arial"   10   N
+   text       +0   -100    0    WO     "F"   "arial"   10   N
+   text       +0   -100    0    WO     "G"   "arial"   10   N
+   text       +0   -100    0    WO     "H"   "arial"   10   N
+   setxy      +8   +740
+
+   END
+
+
+text      +20    -20   0   TC   "w_grid20"   "arial"   10   N
+text       +0    -20   0   TC   "anchor = top/left"   "arial"   10   N
+text       +0    -20   0   TC   "w/h    = 199x199"   "arial"   10   N
+text       +0    -20   0   TC   "next   = +200 +0"   "arial"   10   N
+
+
+;Show Information Selector
+;-----------------------------------------------------
+setxy       30   710
+text        +0    +0   0   TC   "W_SHOW"   "arial"   10   N
+bitbtn     +60    +0    W_SHOW?BK|YL      40 15 "value"         W_SHOW = 0   "" ! "arial" 8 N
+bitbtn     +60    +0    W_SHOW?YL|BK      40 15 "name"          W_SHOW = 1   "" ! "arial" 8 N
+
+text      -120   -30   0   TC   "W_CONS"   "arial"   10   N
+bitbtn     +60    +0    W_CONS?BK|YL      40 15 "none"          W_CONS = 0   "" ! "arial" 8 N
+bitbtn     +60    +0    W_CONS?YL|BK      40 15 "show"          W_CONS = 1   "" ! "arial" 8 N
+
+text      -120   -30   0   TC   "anchor"   "arial"   10   N
+scir       +60   -10   MG   +2
+text       -60   -10   0   TC   "next"   "arial"   10   N
+scir       +60   -10   CY   +2
+
+;Arrows
+;-----------------------------------------------------
+setxy     240    770
+
+incl w_cons_a
+incl w_arrow_u
+incl w_cons_n
+text   -20  -30   0   TC   "w_arrow_u"   "arial"   10   N
+
+setxy  +80  +30
+
+incl w_cons_a
+incl w_arrow_r
+incl w_cons_n
+text   -20  -30   0   TC   "w_arrow_r"   "arial"   10   N
+
+setxy  +80  +40
+
+incl w_cons_a
+incl w_arrow_d
+incl w_cons_n
+text   -20  -30   0   TC   "w_arrow_d"   "arial"   10   N
+
+setxy -100  -50
+
+incl w_cons_a
+incl w_arrow_l
+incl w_cons_n
+text   -20  -30   0   TC   "w_arrow_l"   "arial"   10   N
+
+
+setxy   +60     +30
+
+incl w_cons_a
+incl w_value ( W_TEST (2) )
+incl w_cons_n
+text   -40  -30   0   TC   "w_value"   "arial"   10   N
+text    -0  -15   0   TC   "P1 = SIGNALNAME"   "arial"   10   N
+text    -0  -15   0   TC   "P2 = CONST/VAR"   "arial"   10   N
+
+setxy   +50     +60
+
+incl w_cons_a
+incl w_value2 ( W_TEST (1) )
+incl w_cons_n
+text   -80  -30   0   TC   "w_value2"   "arial"   10   N
+;wire symbols
+;-----------------------------------------------------
+setxy     440     780
+
+incl w_cons_a
+incl w_wire_r
+incl w_cons_n
+text   -20  -40   0   TC   "w_wire_r"   "arial"   10   N
+
+setxy     +70     +40
+
+incl w_cons_a
+incl w_wire_l
+incl w_cons_n
+text   -20  -30   0   TC   "w_wire_l"   "arial"   10   N
+
+setxy     +70     +30
+
+incl w_cons_a
+incl w_wire_u
+incl w_cons_n
+text   -20  -40   0   TC   "w_wire_u"   "arial"   10   N
+
+setxy   -110      -50
+
+incl w_cons_a
+incl w_wire_d
+incl w_cons_n
+text   -30  -30   0   TC   "w_wire_d"   "arial"   10   N
+
+setxy     +70     +30
+
+incl w_cons_a
+incl w_wire_b
+incl w_cons_n
+text   -20  -30   0   TC   "w_wire_b"   "arial"   10   N
+
+setxy     +60     +30
+
+incl w_cons_a
+incl w_wire_c
+incl w_cons_n
+text   -20  -40   0   TC   "w_wire_c"   "arial"   10   N
+
+
+;function blocks 1
+;-----------------------------------------------------
+setxy     620    780
+
+incl w_cons_a
+incl w_tfcn ( W_TEST )
+incl w_cons_n
+text   -100  -30   0   TC   "w_tfcn"   "arial"   10   N
+
+setxy   -0  -60
+  
+incl w_cons_a
+incl w_gain ( W_ABCDEFGHIJ (3) )
+incl w_cons_n
+text   -80  -30   0   TC   "w_gain"   "arial"   10   N
+
+;function blocks 2
+;-----------------------------------------------------
+setxy     750    770
+  
+incl w_cons_a
+incl w_clmp ( MAXIE2 ENABLE (0) (1) )
+incl w_cons_n
+text      -50    -50   0   TC   "w_clmp"   "arial"   10   N
+
+setxy     +70    +50
+
+incl w_cons_a
+incl w_int_clmp ( MAXIE2 ENABLE (2) (1) )
+incl w_cons_n
+text      -50    -50   0   TC   "w_int_clmp"   "arial"   10   N
+
+setxy     +70    +70
+
+incl w_cons_a
+incl w_clmp_ext
+incl w_cons_n
+text      -50    -50   0   TC   "w_clmp_ext"   "arial"   10   N
+
+
+setxy    -170    -40
+  
+incl w_cons_a
+incl w_switch ( "§>=0" (1) )
+incl w_cons_n
+text    -60   -40   0   TC   "w_switch"   "arial"   10   N
+
+setxy   +100   +40
+  
+incl w_cons_a
+incl w_int
+incl w_cons_n
+text    -40   -40   0   TC   "w_int"   "arial"   10   N
+
+setxy   +50   +40 
+incl w_cons_a
+incl w_int_s
+incl w_cons_n
+text    -40   -40   0   TC   "w_int_s"   "arial"   10   N
+
+
+setxy   +100   +170 
+incl w_cons_a
+incl w_int_x_lvl_clmp ( MAXIE2 ENABLE (2) (1) )
+incl w_cons_n
+text      -60    -50   0   TC   "w_int_x_lvl_clmp"   "arial"   10   N
+
+
+setxy   +100   +60 
+incl w_cons_a
+incl w_int_lvl_clmp ( MAXIE2 ENABLE (2) (1) )
+incl w_cons_n
+text      -60    -50   0   TC   "w_int_lvl_clmp"   "arial"   10   N
+
+
+;function blocks 3
+;-----------------------------------------------------
+setxy     10    590
+
+incl w_cons_a
+incl w_math_r1i ( "§NOT" )
+incl w_cons_n
+text    -50   -20   0   TC   "w_math_r1i"   "arial"   10   N
+
+setxy   +70   +20
+
+incl w_cons_a
+incl w_math_r2i ( "§  +" "§ ---" "§  +" )
+incl w_cons_n
+text    -50   -30   0   TC   "w_math_r2i"   "arial"   10   N
+
+setxy   +70   +40
+
+incl w_cons_a
+incl w_math_r3i ( "§  +" "§DIV" "§  +" )
+incl w_cons_n
+text    -50   -40   0   TC   "w_math_r3i"   "arial"   10   N
+
+setxy  -140   -10
+
+incl w_cons_a
+incl w_z-1
+incl w_cons_n
+text    -40   -20   0   TC   "w_z-1"   "arial"   10   N
+
+setxy +110    +20
+
+incl w_cons_a
+incl w_z-1_r
+incl w_cons_n
+text    +0   -20   0   TC   "w_z-1_r"   "arial"   10   N
+
+setxy  -70   -40
+
+incl w_cons_a
+incl w_math_c2i ( "§+"   "§+" )
+incl w_cons_n
+text    -40   -40   0   TC   "w_math_c2i"   "arial"   10   N
+
+
+setxy   +70   +40
+
+incl w_cons_a
+incl w_math_s2i ( "§+" "§-" "§+" )
+incl w_cons_n
+text    -40   -30   0   TC   "w_math_s2i"   "arial"   10   N
+
+setxy   +70   +60
+
+incl w_cons_a
+incl w_math_s3i ( "§+" "§-" "§+" )
+incl w_cons_n
+text    -40   -40   0   TC   "w_math_s3i"   "arial"   10   N
+
+
+
+
+;function blocks 4
+;-----------------------------------------------------
+setxy     220    570
+
+incl w_cons_a
+incl w_tfcn2 ( W_TEST W_ABCDEFGHIJ W_TEST )
+incl w_cons_n
+text   -100  -40   0   TC   "w_tfcn2"   "arial"   10   N
+
+setxy     -60    -70
+
+incl w_cons_a
+incl w_poe ( W_TEST )
+incl w_cons_n
+text   -50  -40   0   TC   "w_poe"   "arial"   10   N
+
+
+setxy     +120    +40
+
+incl w_cons_a
+incl w_poe_r ( W_TEST )
+incl w_cons_n
+text   +10  -40   0   TC   "w_poe_r"   "arial"   10   N
+
+
+
+;function blocks 4
+;-----------------------------------------------------
+setxy     470    590
+
+incl w_cons_a
+incl w_math_r2i_r ( "§  +" "§ ---" "§  +" )
+incl w_cons_n
+text    +10   -30   0   TC   "w_math_r2i_r"   "arial"   10   N
+
+setxy     +80    +0
+
+incl w_cons_a
+incl w_switch_x4 ( "(4)" )
+incl w_cons_n
+text    -40   -60   0   TC   "w_switch_x4"   "arial"   10   N
+
+setxy     -90   -50
+
+incl w_cons_a
+incl w_math_s4i ( "§+" "§*" "§---" "§/" "§-" )
+incl w_cons_n
+text    -40   -50   0   TC   "w_math_s4i"   "arial"   10   N
+
+setxy     +60   +80
+
+incl w_cons_a
+incl w_math_s6i ( "§+" "§-" "§*" "§---" "§/" "§+" "§-" )
+incl w_cons_n
+text    -40   -70   0   TC   "w_math_s6i"   "arial"   10   N
+
+setxy     +60  +120
+
+incl w_cons_a
+incl w_math_s5i ( "§+" "§-" "§*" "§+" "§-" )
+incl w_cons_n
+text    -40   -60   0   TC   "w_math_s5i"   "arial"   10   N
+
+setxy     +60  +100
+
+incl w_cons_a
+incl w_math_s7i ( "§+" "§-" "§*" "§+" "§-" "§+" "§-" )
+incl w_cons_n
+text    -40   -80   0   TC   "w_math_s7i"   "arial"   10   N
+
+setxy     +60  +140
+
+incl w_cons_a
+incl w_switch_y3 ( (2) )
+incl w_cons_n
+text    -60   -50   0   TC   "w_switch_y3"   "arial"   10   N
+
+setxy     +80  +60
+
+incl w_cons_a
+incl w_tfcn4 ( W_TEST W_TEST W_TEST )
+incl w_cons_n
+text    -90   -40   0   TC   "w_tfcn4"   "arial"   10   N
+
+setxy     -70  -60
+
+incl w_cons_a
+incl w_tfcn5 ( "§Teststring row 1" "§Row number 2 Test" )
+incl w_cons_n
+text    -90   -30   0   TC   "w_tfcn5"   "arial"   10   N
+
+;function blocks 4
+;-----------------------------------------------------
+setxy     620    570
+
+incl w_cons_a
+incl w_tfcn3 ( W_TEST W_TEST )
+incl w_cons_n
+text   -80  -40   0   TC   "w_tfcn3"   "arial"   10   N
+
+setxy   +90   +40
+
+incl w_cons_a
+incl w_math_r1i_l ( "§DIV-LONG"  )
+incl w_cons_n
+text    -70   -20   0   TC   "w_math_r1i_l"   "arial"   10   N
+
+
+setxy   +90   +20
+
+incl w_cons_a
+incl w_int_x 
+incl w_cons_n
+text    -50   -30   0   TC   "w_int_x"   "arial"   10   N
+
+setxy   +190   +20
+
+incl w_cons_a
+incl w_tp_u  ( W_TEST )
+incl w_cons_n
+text    -0   -10   0   TC   "w_tp_u"   "arial"   10   N
+
+setxy   +0   -20
+
+incl w_cons_a
+incl w_tp_d  ( W_TEST )
+incl w_cons_n
+text    -0   -30   0   TC   "w_tp_d"   "arial"   10   N
+
+setxy   -100   +90
+incl w_cons_a
+incl w_int_x_lvl 
+incl w_cons_n
+text    -50   -30   0   TC   "w_int_x_lvl"   "arial"   10   N
+
+;function blocks 5
+;-----------------------------------------------------
+setxy     20    380
+
+incl w_cons_a
+incl w_lin_int_10  ( W_TEST W_TEST   W_TEST W_TEST   W_TEST W_TEST   W_TEST W_TEST   W_TEST W_TEST   W_TEST W_TEST   W_TEST W_TEST   W_TEST W_TEST   W_TEST W_TEST   W_TEST W_TEST )
+incl w_cons_n
+text    -100    -90   0   TC   "w_lin_int_10"   "arial"   10   N
+
+setxy   +250   +140
+
+incl w_cons_a
+incl w_tfcn_r  ( w_test )
+incl w_cons_n
+text    -0    -30   0   TC   "w_tfcn_r"   "arial"   10   N
+
+setxy   +40   -40
+
+incl w_cons_a
+incl w_int_r  
+incl w_cons_n
+text    -0    -30   0   TC   "w_int_r"   "arial"   10   N
+
+setxy   +40   -40
+
+incl w_cons_a
+incl w_inv_r  
+incl w_cons_n
+text    -0    -30   0   TC   "w_inv_r"   "arial"   10   N
+
+setxy  +220   +30
+
+incl w_cons_a
+incl w_tfcn6_r  
+incl w_cons_n
+text    -0    -30   0   TC   "w_tfcn6_r"   "arial"   10   N
+
+setxy  +220   +30
+
+incl w_cons_a
+incl w_math_r1i_r ( "§==5" ) 
+incl w_cons_n
+text    -0    -30   0   TC   "w_math_r1i_r"   "arial"   10   N
+
+setxy  +0   +130
+incl w_cons_a
+incl w_gain_2 ( W_ABCDEFGHIJ (3) )
+incl w_cons_n
+ text    -0    -30   0   TC   "w_gain_2"   "arial"   10   N
+
+
+;Positive Rising Edge Detection
+setxy 470 310
+incl w_cons_a
+incl w_drp
+incl w_cons_n
+text    -30    -20   0   TC   "w_drp"   "arial"   10   N
+
+;Intergral right
+setxy 1010 660
+incl w_cons_a
+incl w_int_r
+incl w_cons_n
+text    +0    -40   0   TC   "w_int_r"   "arial"   10   N
+
+;-------------------------------
+setxy 550 250 
+incl w_cons_a
+incl w_switch_x5d ( "(6)" )
+incl w_cons_n
+text    -40   -60   0   TC   "w_switch_x5d"   "arial"   10   N
+
+
+;-------------------------------
+setxy 750 270 
+incl w_cons_a
+incl w_integrator ( MAXIE2 MAXIE2 MAXIE2 MAXIE2 (0) (0) (0) )
+incl w_cons_n
+text    -80   -45   0   TC   "w_integrator"   "arial"   10   N
+
+;-------------------------------
+setxy 890 270 
+incl w_cons_a
+incl w_derivative ( MAXIE2 MAXIE2 )
+incl w_cons_n
+text    -90   -35   0   TC   "w_derivative"   "arial"   10   N
+
+;-------------------------------
+setxy 750 150 
+incl w_cons_a
+incl w_integrator_reset ( MAXIE2 MAXIE2 MAXIE2 MAXIE2 (0) (0) (0) )
+incl w_cons_n
+text    -80   -45   0   TC   "w_integrator_reset"   "arial"   10   N
+
+
+;Second Order Transfer Function-------------------------------
+setxy 210 130 
+incl w_cons_a
+incl w_so_tfcn1 ( MAXIE2 W_VAL0 MAXIE2 W_VAL0 MAXIE2 W_VAL0 MAXIE2 W_VAL0 MAXIE2 W_VAL0 MAXIE2 W_VAL0 )
+incl w_cons_n
+text    -120   -45   0   TC   "w_so_tfn1"   "arial"   10   N
+
+
+;Third Order Transfer Function-------------------------------
+setxy 450 130 
+incl w_cons_a
+incl w_to_tfcn1 ( MAXIE2 W_VAL0 MAXIE2 W_VAL0 MAXIE2 W_VAL0 MAXIE2 W_VAL0 MAXIE2 W_VAL0 MAXIE2 W_VAL0 )
+incl w_cons_n
+text    -120   -45   0   TC   "w_to_tfn1"   "arial"   10   N
+
+
+
+;internal syn calculation and using
+;-----------------------------------------------------
+setxy  20   190 
+;Count internal float variable up / down example                                                
+IF "V_INC>0" THEN
+ begin 
+ SETSYN  V_COUNTER  "(V_COUNTER+V_INC)"     
+ SETSYN  V_INC      "(0)"
+ end
+
+IF "V_DEC>0" THEN
+ begin 
+ SETSYN  V_COUNTER  "(V_COUNTER-V_DEC)"  
+ SETSYN  V_DEC      "(0)"
+ end                    
+ 
+VN   +0 -20 {FF0000}.{c6c6c6} V_COUNTER "ARIAL" 10 N  I 
+
+SETSYN TESTIT "(V_COUNTER>0)" 1.0 0.0 "LOGIC" 0 1.0 0.0 "LOGIC" 0 "Logic Switch" "LOGIC"  
+
+bitbtn   +0   -40    TESTIT?{00FFDA}|{000000}  60 20 "Tiefer" V_DEC = 10 "" ! "Arial" 8 B L
+bitbtn   +100  +0    TESTIT?{000000}|{00FFDA}  60 20 "Hher"  V_INC = 10 "" ! "Arial" 8 B L
+
+
+
+
+

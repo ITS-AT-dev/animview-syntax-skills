@@ -108,6 +108,26 @@ Lines starting with `;` are comments and are ignored by the renderer.
 xyres 1000 800 {FFFFFF}   ; inline comment after a command
 ```
 
+## Conditional color
+
+A color parameter can be made conditional on a signal value using `?` syntax:
+
+```
+SIGNAL?color_if_true|color_if_false
+```
+
+Works anywhere an `anim_color` is expected — named colors, hex, or synonyms on either side.
+
+```
+; Button is cyan when W_SHOW=0 (value mode), black background when W_SHOW=1
+bitbtn +60 +0  W_SHOW?BK|YL  40 15 "value"  W_SHOW = 0  "" ! "arial" 8 N
+
+; Custom hex colors
+bitbtn +100 +0  TESTIT?{00FFDA}|{000000}  60 20 "Higher"  V_INC = 10  "" ! "Arial" 8 B L
+```
+
+---
+
 ## Conditional blocks
 
 AnimView supports `if/then/begin/end` for conditional rendering. Both uppercase and lowercase are accepted.
@@ -127,9 +147,13 @@ end
 
 | Form | Meaning |
 |------|---------|
-| `if "SIGNAME" then` | True if signal/setsyn value is non-zero |
-| `if "IN_PARAM_03" then` | True if the parameter string is truthy (non-zero, non-empty) |
-| `IF "W_SHOW=0" THEN` | True if the named variable equals the value |
+| `if "SIGNAME" then` | True if signal/setsyn is non-zero |
+| `if "IN_PARAM_03" then` | True if parameter value is truthy |
+| `IF "W_SHOW=0" THEN` | Equality check |
+| `IF "V_INC>0" THEN` | Greater-than check |
+| `IF "(W_SHOW_BMP)" THEN` | Expression result is truthy |
+
+Supported comparison operators: `=`  `>`  `<`  `>=`  `<=`  `==`
 
 Nesting is supported. `begin`/`end` are mandatory even for single commands.
 
@@ -142,6 +166,30 @@ begin
     SETXY   -5 +2
   END
 end
+```
+
+### Dynamic variable update pattern
+
+You can update a `setsyn` variable at runtime by redefining it inside an `IF` block. This enables simple stateful counters and accumulators:
+
+```
+; V_COUNTER counts up when V_INC > 0, down when V_DEC > 0
+IF "V_INC>0" THEN
+begin
+  SETSYN V_COUNTER "(V_COUNTER+V_INC)"
+  SETSYN V_INC     "(0)"               ; clear the trigger
+end
+IF "V_DEC>0" THEN
+begin
+  SETSYN V_COUNTER "(V_COUNTER-V_DEC)"
+  SETSYN V_DEC     "(0)"
+end
+
+VN +0 -20 {FF0000}.{C6C6C6} V_COUNTER "ARIAL" 10 N I
+
+; Buttons that increment/decrement
+bitbtn +0  -40  TESTIT?{00FFDA}|{000000}  60 20 "Lower"  V_DEC = 10  "" ! "Arial" 8 B L
+bitbtn +100 +0  TESTIT?{000000}|{00FFDA}  60 20 "Higher" V_INC = 10  "" ! "Arial" 8 B L
 ```
 
 ## Global display flags
@@ -536,6 +584,10 @@ SETSYN W_SHOW "(0)"              ; override display mode for this page if needed
 4. **Use `setsyn TMP_*`** inside widgets for intermediate computed values — name them with a `TMP_` prefix to signal they are transient.
 5. **Use `IF "FLAG=value" THEN`** to make widgets respond to global display flags set by the page.
 6. **Keep widgets single-purpose** — one widget per equipment/block type.
+
+### Widget catalog
+
+Before writing any page, read **`references/widget-catalog.md`** — it lists every known widget with its exact call signature, grouped by category (arrows, wires, value tiles, math blocks, integrators, clamps, switches, transfer functions, etc.). This is the fastest way to find the right widget and its parameters without reading each `.a` file individually.
 
 ### Finding available widgets
 
